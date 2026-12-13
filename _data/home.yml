@@ -4,12 +4,18 @@ hero:
     by Prof. [Hongyang Li](https://lihongyang.info/) and Prof.
     [Bin Chen](https://www.arch.hku.hk/staff/dla/chen-bin/). My research focuses on building
     intelligent systems that understand and interact with the physical world.
+  bio_expanded: |
+    Before joining HKU, I worked as a Research Assistant at [4DVLab](https://4dvlab.github.io/) with Prof. [Yuexin Ma](https://yuexinma.me/), collaborating closely with Dr. [Xinge Zhu](https://xingezhu.me/).
+
+    I received my B.E. with first-class honours from the joint program between [Beijing University of Posts and Telecommunications](https://www.bupt.edu.cn/) and [Queen Mary University of London](https://www.qmul.ac.uk/).
   research_interests:
     - Embodied AI
     - Whole-Body Control
     - 3D Vision
   portrait: /images/profile_photo.jpg
 news:
+  - date: Sep 2026
+    text: Released HACo, a haptic active compliance policy for force-aware dexterous manipulation.
   - date: Sep 2026
     text: RoboNaldo was accepted by CoRL 2026.
   - date: Jun 2026
@@ -29,33 +35,33 @@ news:
   - date: Sep 2024
     text: Introduced IDKB, a large-scale vision-language benchmark for professional driving knowledge.
 experience:
-  - organization: Beijing Academy of Artificial Intelligence 
+  - organization: Beijing Academy of Artificial Intelligence
     role: Research Intern
-    period: June 2026 - Present
+    period: Jun 2026 – Present
     location: Beijing, China
     detail: Supervised by Pengwei Wang.
-  - organization: Huawei Technologies Co., Ltd. 
+  - organization: Huawei Technologies Co., Ltd.
     role: Research Intern
-    period: January 2026 - April 2026
+    period: Jan 2026 – Apr 2026
     location: Shenzhen, China
     detail: Supervised by Jiaxin Peng.
   - organization: Shanghai Artificial Intelligence Laboratory
     role: Research Intern
-    period: June 2025 - September 2025
+    period: Jun 2025 – Sep 2025
     location: Shanghai, China
     detail: Supervised by Li Chen.
   - organization: ShanghaiTech University
     role: Research Assistant
-    period: August 2022 - April 2025
+    period: Aug 2022 – Apr 2025
     location: Shanghai, China
     detail: Supervised by Yuexin Ma.
 education:
   - organization: The University of Hong Kong
     degree: Ph.D., School of Computing and Data Science
-    period: October 2025 - Present
+    period: Oct 2025 – Present
   - organization: Beijing University of Posts and Telecommunications & Queen Mary University of London
     degree: Joint B.E. Program in Internet of Things Engineering (First-class honours)
-    period: September 2018 - July 2022
+    period: Sep 2018 – Jul 2022
 misc:
   service: >-
     I serve as a reviewer for CVPR, ICCV, ECCV, NeurIPS, AAAI, ICRA, and related venues.
@@ -63,5 +69,5 @@ misc:
     Outside research, I enjoy billiards and jogging.
 contact:
   message: >-
-    I am always happy to connect about Physical AI, humanoid robot, 3D
+    I am always happy to connect about Physical AI, humanoid robots, 3D
     vision, and related research collaborations. Feel free to reach out to me via email.

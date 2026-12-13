@@ -40,25 +40,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const setActiveLink = (id) => {
     navLinks.forEach((link) => {
-      const isActive = link.getAttribute("href") === `#${id}`;
+      const isActive = Boolean(id) && link.getAttribute("href") === `#${id}`;
       link.classList.toggle("is-active", isActive);
       if (isActive) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
   };
 
-  if (sections.length > 0 && "IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) setActiveLink(visible[0].target.id);
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: [0.15, 0.35, 0.55] }
-    );
-    sections.forEach((s) => sectionObserver.observe(s));
-    setActiveLink(sections[0].id);
+  if (sections.length > 0) {
+    const syncActiveNav = () => {
+      const headerHeight = header ? header.offsetHeight : 0;
+      const scrollPos = window.scrollY + headerHeight + 120;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      if (nearBottom) {
+        setActiveLink(sections[sections.length - 1].id);
+        return;
+      }
+
+      if (scrollPos < sections[0].offsetTop) {
+        setActiveLink(null);
+        return;
+      }
+
+      let currentId = sections[0].id;
+      for (const section of sections) {
+        if (section.offsetTop <= scrollPos) {
+          currentId = section.id;
+        }
+      }
+      setActiveLink(currentId);
+    };
+
+    syncActiveNav();
+    window.addEventListener("scroll", syncActiveNav, { passive: true });
+    window.addEventListener("resize", syncActiveNav, { passive: true });
   }
 
   // ── Header: scrolled class ────────────────────────────
@@ -117,11 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── Venue badge color coding ──────────────────────────
   document.querySelectorAll(".publication-item__meta").forEach((el) => {
     const text = el.textContent.toLowerCase();
-    if (/cvpr|iccv|eccv/.test(text))       el.dataset.venueType = "cv";
-    else if (/neurips|icml|iclr/.test(text)) el.dataset.venueType = "ml";
-    else if (/aaai/.test(text))              el.dataset.venueType = "aaai";
-    else if (/icra|iros/.test(text))         el.dataset.venueType = "robotics";
-    else if (/arxiv/.test(text))             el.dataset.venueType = "preprint";
+    if (/cvpr|iccv|eccv/.test(text))           el.dataset.venueType = "cv";
+    else if (/neurips|icml|iclr/.test(text))   el.dataset.venueType = "ml";
+    else if (/aaai/.test(text))                el.dataset.venueType = "aaai";
+    else if (/icra|iros|corl|rss/.test(text))  el.dataset.venueType = "robotics";
+    else if (/arxiv/.test(text))               el.dataset.venueType = "preprint";
   });
 
   // ── Copy email to clipboard ───────────────────────────
@@ -183,11 +199,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (expandBioBtn && bioExpanded) {
     expandBioBtn.addEventListener("click", () => {
       const isExpanded = bioExpanded.dataset.expanded === "true";
-      bioExpanded.dataset.expanded = isExpanded ? "false" : "true";
+      const nextExpanded = !isExpanded;
+      bioExpanded.dataset.expanded = nextExpanded ? "true" : "false";
+      expandBioBtn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
 
       const expandText = expandBioBtn.querySelector(".expand-text");
       if (expandText) {
-        expandText.textContent = isExpanded ? "Learn more about my background" : "Show less";
+        expandText.textContent = nextExpanded ? "Show less" : "Learn more about my background";
       }
     });
   }
@@ -212,8 +230,13 @@ document.addEventListener("DOMContentLoaded", () => {
           const venue = item.querySelector(".publication-item__venue")?.textContent || "";
           const badge = item.querySelector(".publication-item__meta")?.textContent || "";
 
-          // Clean authors (remove *, bold markers)
-          const authors = authorsRaw.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+          // Clean authors (remove *, convert comma list to standard BibTeX "and" format)
+          const authorList = authorsRaw
+            .replace(/\*/g, "")
+            .split(",")
+            .map((a) => a.replace(/\s+/g, " ").trim())
+            .filter(Boolean);
+          const authors = authorList.join(" and ");
 
           // Extract year from venue
           const yearMatch = venue.match(/\d{4}/);
@@ -224,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const isArxiv = badgeParts.toLowerCase().includes("arxiv");
 
           // Generate citation key
-          const firstAuthor = authors.split(",")[0].split(" ").pop().toLowerCase();
+          const firstAuthor = (authorList[0] || "author").split(" ").pop().toLowerCase().replace(/[^a-z]/g, "");
           const firstWord = title.split(" ")[0].toLowerCase().replace(/[^a-z]/g, "");
           const citeKey = `${firstAuthor}${year}${firstWord}`;
 

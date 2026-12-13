@@ -20,7 +20,7 @@ description: Ph.D. student at HKU MMLab working on Physical AI, embodied intelli
       </h1>
       <div class="hero__bio">
         {{ home.hero.bio | markdownify }}
-        <button class="expand-bio-btn" aria-label="Learn more about background">
+        <button class="expand-bio-btn" type="button" aria-expanded="false" aria-label="Learn more about background">
           <span class="expand-text">Learn more about my background</span>
           <svg class="expand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"/>
@@ -28,16 +28,7 @@ description: Ph.D. student at HKU MMLab working on Physical AI, embodied intelli
         </button>
         <div class="bio-expanded" data-expanded="false">
           <div class="bio-expanded__content">
-            <p>
-              Before joining HKU, I worked as a Research Assistant at <a href="https://4dvlab.github.io/" target="_blank" rel="noreferrer">4DVLab</a>
-              with Prof. <a href="https://yuexinma.me/" target="_blank" rel="noreferrer">Yuexin Ma</a>, collaborating closely with
-              Dr. <a href="https://xingezhu.me/" target="_blank" rel="noreferrer">Xinge Zhu</a>.
-            </p>
-            <p>
-              I received my B.Sc. with first-class honours from the dual-degree program between
-              <a href="https://www.bupt.edu.cn/" target="_blank" rel="noreferrer">Beijing University of Posts and Telecommunications</a>
-              and <a href="https://www.qmul.ac.uk/" target="_blank" rel="noreferrer">Queen Mary University of London</a>.
-            </p>
+            {{ home.hero.bio_expanded | markdownify }}
           </div>
         </div>
       </div>
@@ -60,7 +51,7 @@ description: Ph.D. student at HKU MMLab working on Physical AI, embodied intelli
         </a>
         {% if site.author.googlescholar %}
           <a href="{{ site.author.googlescholar }}" target="_blank" rel="noreferrer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10H12m10 0l-3-3m3 3l-3 3M2 12a10 10 0 1 0 10-10"/></svg>Google Scholar
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/></svg>Google Scholar
           </a>
         {% endif %}
         {% if site.author.github %}
@@ -110,10 +101,10 @@ description: Ph.D. student at HKU MMLab working on Physical AI, embodied intelli
     </div>
 
     <!-- Research Area Filters -->
-    <div class="publication-filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="autonomous-driving">Autonomous Driving</button>
-      <button class="filter-btn" data-filter="embodied-ai">Whole-Body Control</button>
+    <div class="publication-filters" role="group" aria-label="Filter publications by research area">
+      <button class="filter-btn active" type="button" data-filter="all">All</button>
+      <button class="filter-btn" type="button" data-filter="autonomous-driving">Autonomous Driving</button>
+      <button class="filter-btn" type="button" data-filter="embodied-ai">Embodied AI</button>
     </div>
 
     <div class="publication-list">
